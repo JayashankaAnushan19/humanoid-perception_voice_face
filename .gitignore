@@ -21,3 +21,6 @@ known_faces/*
 .idea/
 Thumbs.db
 .DS_Store
+
+# Local settings chosen in the web interface
+settings.json

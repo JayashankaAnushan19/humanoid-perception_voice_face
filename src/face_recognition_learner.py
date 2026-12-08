@@ -44,7 +44,7 @@ while True:
     if not ret:
         continue
 
-    rgb_frame = frame[:, :, ::-1]
+    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)  # dlib needs a contiguous RGB array
     face_locations = face_recognition.face_locations(rgb_frame)
     face_encodings = face_recognition.face_encodings(rgb_frame, face_locations)
 
@@ -81,7 +81,10 @@ while True:
                 user_name = input("Enter name for unknown face: ").strip()
                 if user_name:
                     # Crop and save face
-                    face_img = frame[top:bottom, left:right]
+                    # Keep a margin around the face so it can be detected again on reload
+                    mx, my = (right - left) // 2, (bottom - top) // 2
+                    h, w = frame.shape[:2]
+                    face_img = frame[max(0, top - my):min(h, bottom + my), max(0, left - mx):min(w, right + mx)]
                     save_path = os.path.join(KNOWN_FACES_DIR, f"{user_name}.jpg")
                     cv2.imwrite(save_path, face_img)
                     print(f"Saved {user_name} to known_faces folder.")

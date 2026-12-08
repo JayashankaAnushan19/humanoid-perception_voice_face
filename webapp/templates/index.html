@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humanoid Perception</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Humanoid Perception</h1>
+        <p>Face recognition &amp; offline voice</p>
+      </div>
+    </div>
+    <div class="chips" aria-live="polite">
+      <span class="chip" id="chipCamera"><i></i>Camera</span>
+      <span class="chip" id="chipMic"><i></i>Microphone</span>
+      <span class="chip" id="chipVoice"><i></i>Voice</span>
+      <span class="chip" id="chipLink"><i></i>Connecting…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Vision -------------------------------------------------------------->
+    <section class="card vision">
+      <div class="card-head">
+        <h2>Vision</h2>
+        <div class="controls">
+          <label class="field-inline">Camera
+            <select id="cameraIndex">
+              <option value="0">0 (default)</option><option value="1">1</option>
+              <option value="2">2</option><option value="3">3</option>
+            </select>
+          </label>
+          <button class="btn primary" id="cameraToggle">Start camera</button>
+        </div>
+      </div>
+      <div class="video-wrap">
+        <img id="video" alt="Live camera view with recognised faces">
+        <div class="video-empty" id="videoEmpty">
+          <span class="big-icon" aria-hidden="true">◉</span>
+          <p>The camera is off.</p>
+          <p class="muted">Start it to recognise faces and learn new ones.</p>
+        </div>
+      </div>
+      <div class="vision-foot">
+        <div><span class="muted">In view:</span> <span id="inView">nobody</span></div>
+        <div class="muted" id="fps"></div>
+      </div>
+      <div class="toggles">
+        <label class="switch"><input type="checkbox" id="greetKnown"><span></span>Say hello to people I know</label>
+        <label class="switch"><input type="checkbox" id="speakPrompts"><span></span>Speak when I see someone new</label>
+      </div>
+    </section>
+
+    <!-- Right column -------------------------------------------------------->
+    <div class="side">
+      <section class="card attention" id="pendingCard" hidden>
+        <div class="card-head">
+          <h2>Who is this?</h2>
+          <span class="badge" id="pendingCount">0</span>
+        </div>
+        <p class="muted small">I don't know these faces yet. Give each one a name, or dismiss it.</p>
+        <div id="pendingList" class="pending-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Listening</h2>
+          <button class="btn primary" id="micToggle">Start listening</button>
+        </div>
+        <label class="field">Microphone
+          <div class="row">
+            <select id="micDevice"></select>
+            <button class="btn ghost icon" id="micRefresh" title="Refresh microphone list" aria-label="Refresh microphone list">↻</button>
+          </div>
+        </label>
+        <div class="meter" aria-hidden="true"><div id="micLevel"></div></div>
+        <p class="partial" id="partial"></p>
+        <ol class="transcript" id="transcript">
+          <li class="empty">What I hear will appear here.</li>
+        </ol>
+        <p class="warn small" id="modelWarning" hidden>
+          The speech model isn't downloaded yet. Close this window and run <code>run.bat</code> again.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Speak</h2></div>
+        <form id="sayForm" class="say-form">
+          <input id="sayText" type="text" maxlength="500" placeholder="Type something for the robot to say…" autocomplete="off">
+          <button class="btn primary" type="submit">Say it</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Known people -------------------------------------------------------->
+    <section class="card wide">
+      <div class="card-head">
+        <h2>People I know <span class="muted" id="knownCount"></span></h2>
+      </div>
+      <form id="uploadForm" class="upload-form">
+        <input id="uploadName" type="text" placeholder="Name" maxlength="40" required>
+        <label class="file-btn">
+          <input id="uploadFile" type="file" accept="image/jpeg,image/png" required>
+          <span id="uploadFileLabel">Choose a photo…</span>
+        </label>
+        <button class="btn" type="submit">Add person</button>
+      </form>
+      <div id="knownGrid" class="known-grid"></div>
+    </section>
+
+    <!-- Activity ------------------------------------------------------------>
+    <section class="card wide">
+      <div class="card-head"><h2>Activity</h2></div>
+      <ul class="log" id="log"></ul>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
