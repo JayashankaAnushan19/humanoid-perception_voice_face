@@ -6,7 +6,7 @@
   <title>Humanoid Perception</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="preload">
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true"></span>
@@ -51,8 +51,8 @@
         <div class="muted" id="fps"></div>
       </div>
       <div class="toggles">
-        <label class="switch"><input type="checkbox" id="greetKnown"><span></span>Say hello to people I know</label>
-        <label class="switch"><input type="checkbox" id="speakPrompts"><span></span>Speak when I see someone new</label>
+        <label class="switch"><input type="checkbox" id="greetKnown" checked><span></span>Say hello to people I know</label>
+        <label class="switch"><input type="checkbox" id="speakPrompts" checked><span></span>Speak when I see someone new</label>
       </div>
     </section>
 

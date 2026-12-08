@@ -314,5 +314,6 @@ function connectEvents() {
 }
 
 setChip("chipVoice", false, "Voice");
-refreshStatus().then(loadDevices);
+refreshStatus().then(loadDevices).finally(() =>
+  setTimeout(() => document.body.classList.remove("preload"), 300));
 connectEvents();
