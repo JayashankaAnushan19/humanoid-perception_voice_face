@@ -7,6 +7,7 @@ The perception layer for a humanoid robot. It recognises people by face, learns 
 ## Contents
 
 - [Features](#features)
+- [What it doesn't do](#what-it-doesnt-do)
 - [Quick start (Windows)](#quick-start-windows)
 - [Using the web interface](#using-the-web-interface)
 - [Options for starting the server](#options-for-starting-the-server)
@@ -29,6 +30,17 @@ The perception layer for a humanoid robot. It recognises people by face, learns 
 - **Text-to-speech:** type a sentence and the robot says it out loud. Works offline with `pyttsx3`.
 - **One-click start:** `run.bat` installs everything and opens the web interface.
 - **No internet needed after setup:** no data leaves your computer.
+
+### What it doesn't do
+
+This is an experiment in perception, not a chatbot. **The robot doesn't hold a conversation.** It hears and writes down what people say, but nothing decides a reply. It speaks only:
+
+- "Hello, *name*!" when it recognises someone
+- "I see someone new. Please type their name on the screen." when it sees an unknown face
+- "Nice to meet you, *name*!" after you name someone
+- whatever you type in the **Speak** box
+
+The models it uses each do one job: face recognition tells people apart, Vosk turns speech into text, and pyttsx3 reads text aloud. Talking back would need something extra to decide what to say, such as a language model or a set of fixed answers.
 
 ## Quick start (Windows)
 
@@ -252,6 +264,7 @@ Invoke-RestMethod http://127.0.0.1:5000/api/say -Method Post -ContentType applic
 - [x] Greet recognised people by name, without repeating
 - [x] One-click setup and launch (`run.bat`)
 - [ ] Ask an unknown person's name by voice and save it automatically
+- [ ] Talk back: reply to what it hears (fixed answers or a language model)
 - [ ] Voice commands
 - [ ] Connect perception to the robot's motion control
 
