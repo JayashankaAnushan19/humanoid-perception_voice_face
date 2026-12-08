@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+humanoid_py310_env/
+venv/
+.venv/
+env/
+
+# Vosk speech models (large; download separately, see README)
+models/*
+!models/.gitkeep
+
+# Face photos are personal data; keep them local
+known_faces/*
+!known_faces/.gitkeep
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
